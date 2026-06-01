@@ -271,3 +271,124 @@ Role assignment significantly improved the quality of the responses. When I assi
 Context setting also improved the relevance of the outputs. By specifying the target audience, purpose, and tone, the model was able to tailor its responses more effectively. The final outputs felt more focused and aligned with the intended goals than the initial generic responses.
 
 Overall, I observed that role and context prompting reduced ambiguity and helped the model generate content that better matched user expectations.
+
+
+
+# Part 2: Temperature & Parameter Control
+
+## 2.1 Temperature Experimentation
+
+### Task
+
+Explain what photosynthesis is.
+
+### Prompt Used
+
+```text
+Explain what photosynthesis is.
+```
+
+---
+
+### Temperature Setting: 0.2 (Low Temperature)
+
+#### LLM Output
+
+Photosynthesis is the process by which plants use sunlight, water, and carbon dioxide to produce glucose and oxygen. It primarily occurs in the chloroplasts of plant cells. The glucose provides energy for the plant, while oxygen is released into the atmosphere.
+
+#### Characteristics Observed
+
+* Highly precise and factual.
+* Short and direct explanation.
+* Minimal descriptive language.
+* Focused on scientific accuracy and clarity.
+
+---
+
+### Temperature Setting: 0.7 (Medium Temperature)
+
+#### LLM Output
+
+Photosynthesis is the process that allows plants to make their own food. Plants absorb sunlight through their leaves, take in carbon dioxide from the air, and absorb water from the soil. Using these ingredients, they produce glucose, which provides energy for growth and survival, and release oxygen as a by-product.
+
+Photosynthesis is important because it supports plant life and provides much of the oxygen that humans and animals breathe.
+
+#### Characteristics Observed
+
+* Balanced between accuracy and readability.
+* More explanatory than the low-temperature response.
+* Includes practical significance.
+* Easy for a general audience to understand.
+
+---
+
+### Temperature Setting: 1.0 (High Temperature)
+
+#### LLM Output
+
+Think of photosynthesis as nature’s solar-powered food factory. Plants capture sunlight through their leaves and use that energy to combine water from the soil with carbon dioxide from the air. This process creates glucose, which serves as food for the plant, and releases oxygen into the atmosphere.
+
+Without photosynthesis, life on Earth would be very different. It not only fuels plant growth but also helps maintain the oxygen supply that most living organisms depend on every day.
+
+#### Characteristics Observed
+
+* More creative and engaging explanation.
+* Uses analogy ("solar-powered food factory") to simplify understanding.
+* Richer language and storytelling elements.
+* Less formal than the lower-temperature outputs.
+
+---
+
+### Comparison Table
+
+| Feature                   | Temperature 0.2        | Temperature 0.7     | Temperature 1.0             |
+| ------------------------- | ---------------------- | ------------------- | --------------------------- |
+| Creativity                | Low                    | Medium              | High                        |
+| Predictability            | Very High              | High                | Moderate                    |
+| Detail Level              | Basic                  | Moderate            | Detailed                    |
+| Use of Examples/Analogies | None                   | Limited             | Strong                      |
+| Readability               | Good                   | Very Good           | Excellent                   |
+| Scientific Accuracy       | Very High              | High                | High                        |
+| Best Use Case             | Technical explanations | Educational content | Engaging learning materials |
+
+---
+
+## 2.2 Analysis & Recommendations
+
+The temperature parameter noticeably influenced the style and presentation of the responses while keeping the core information about photosynthesis consistent.
+
+At a temperature of 0.2, the explanation was concise, factual, and highly structured. The response focused on scientific accuracy with very little additional detail or creativity. This makes low temperatures useful when precision and consistency are important.
+
+At a temperature of 0.7, the response balanced accuracy with readability. It explained the concept clearly while also providing context about why photosynthesis matters. The explanation was more engaging without sacrificing correctness.
+
+At a temperature of 1.0, the response became more creative and descriptive. The use of the analogy "nature’s solar-powered food factory" made the concept easier to visualize and more interesting to read. However, the response was less formal than the lower-temperature versions.
+
+### When would you use low temperature?
+
+I would use low temperature settings when accuracy, consistency, and reliability are essential. Two examples are:
+
+1. Writing technical or scientific documentation.
+2. Generating professional reports or business communications.
+
+### When would you use high temperature?
+
+I would use high temperature settings when creativity and originality are important. Two examples are:
+
+1. Writing stories, poems, or other creative content.
+2. Developing marketing campaigns and advertising slogans.
+
+### Which temperature worked best for this task and why?
+
+For explaining photosynthesis, the temperature setting of 0.7 produced the best result. It maintained scientific accuracy while also providing a clear and engaging explanation. The low-temperature output was accurate but somewhat dry, while the high-temperature output was more creative but slightly less formal. Therefore, 0.7 offered the best balance between clarity, accuracy, and readability.
+
+### Recommended Temperature Settings
+
+| Task Type               | Recommended Temperature | Reason                                                     |
+| ----------------------- | ----------------------- | ---------------------------------------------------------- |
+| Technical Documentation | 0.1 – 0.3               | Prioritizes accuracy, consistency, and precision.          |
+| Professional Emails     | 0.3 – 0.5               | Maintains professionalism while allowing natural language. |
+| Educational Content     | 0.4 – 0.7               | Balances clarity with engagement.                          |
+| Marketing Copy          | 0.7 – 0.9               | Encourages creativity and memorable phrasing.              |
+| Creative Writing        | 0.8 – 1.0               | Produces imaginative and diverse outputs.                  |
+
+Overall, temperature is an important parameter that helps control the balance between factual consistency and creative expression. Choosing the appropriate temperature depends on the purpose of the task and the desired style of the output. Understanding this parameter allows users to generate responses that are better suited to different real-world applications.
