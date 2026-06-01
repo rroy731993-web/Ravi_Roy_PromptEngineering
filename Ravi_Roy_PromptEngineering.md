@@ -284,9 +284,8 @@ Explain what photosynthesis is.
 
 ### Prompt Used
 
-```text
 Explain what photosynthesis is.
-```
+Be precise and consistent.
 
 ---
 
@@ -307,6 +306,9 @@ Photosynthesis is the process by which plants use sunlight, water, and carbon di
 
 ### Temperature Setting: 0.7 (Medium Temperature)
 
+**Prompt Used**
+Explain what photosynthesis is.
+
 #### LLM Output
 
 Photosynthesis is the process that allows plants to make their own food. Plants absorb sunlight through their leaves, take in carbon dioxide from the air, and absorb water from the soil. Using these ingredients, they produce glucose, which provides energy for growth and survival, and release oxygen as a by-product.
@@ -323,6 +325,12 @@ Photosynthesis is important because it supports plant life and provides much of 
 ---
 
 ### Temperature Setting: 1.0 (High Temperature)
+
+**Prompt Used**
+
+Explain what photosynthesis is.
+
+Be creative and explore diverse ideas.
 
 #### LLM Output
 
