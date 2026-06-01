@@ -400,3 +400,193 @@ For explaining photosynthesis, the temperature setting of 0.7 produced the best 
 | Creative Writing        | 0.8 – 1.0               | Produces imaginative and diverse outputs.                  |
 
 Overall, temperature is an important parameter that helps control the balance between factual consistency and creative expression. Choosing the appropriate temperature depends on the purpose of the task and the desired style of the output. Understanding this parameter allows users to generate responses that are better suited to different real-world applications.
+
+
+
+## Part 3: Strategic Prompting Techniques
+
+### 3.1 Chain-of-Thought Prompting
+
+#### Selected Problem (Option A)
+
+If a train travels 120 km in 2 hours, then stops for 30 minutes, then travels another 90 km in 1.5 hours, what is its average speed for the entire journey?
+
+---
+
+### Without Chain-of-Thought
+
+#### Prompt
+
+```text
+If a train travels 120 km in 2 hours, then stops for 30 minutes, then travels another 90 km in 1.5 hours, what is its average speed for the entire journey?
+
+Provide only the final answer.
+```
+
+#### LLM Output
+
+50 km/h
+
+---
+
+### With Chain-of-Thought
+
+#### Prompt
+
+```text
+If a train travels 120 km in 2 hours, then stops for 30 minutes, then travels another 90 km in 1.5 hours, what is its average speed for the entire journey?
+
+Let's solve this step by step and show all calculations.
+```
+
+#### LLM Output
+
+Step 1: Calculate the total distance traveled.
+
+* First part of journey: 120 km
+* Second part of journey: 90 km
+
+Total distance = 120 + 90 = 210 km
+
+Step 2: Calculate the total time taken.
+
+* First travel time = 2 hours
+* Stop time = 30 minutes = 0.5 hours
+* Second travel time = 1.5 hours
+
+Total time = 2 + 0.5 + 1.5 = 4 hours
+
+Step 3: Calculate the average speed.
+
+Average Speed = Total Distance ÷ Total Time
+
+Average Speed = 210 ÷ 4
+
+Average Speed = 52.5 km/h
+
+Final Answer: **52.5 km/h**
+
+---
+
+### Comparison
+
+The output without chain-of-thought provided only a final answer and did not explain how it was calculated. In addition, the answer was incorrect because no reasoning process was shown.
+
+The chain-of-thought prompt encouraged the model to break the problem into smaller steps and calculate the distance and time separately before finding the average speed. This resulted in a correct and transparent solution.
+
+Chain-of-thought prompting is helpful for multi-step problems because it allows users to verify each stage of the reasoning process. One limitation is that the response becomes longer and may contain unnecessary details for very simple questions.
+
+---
+
+### 3.2 Few-Shot Prompting
+
+#### Task
+
+Classify customer reviews as Positive, Negative, or Neutral.
+
+---
+
+### Step 1: Zero-Shot Attempt
+
+#### Prompt
+
+```text
+Classify each customer review as Positive, Negative, or Neutral.
+
+Review 1: The product arrived damaged and customer service was unhelpful.
+
+Review 2: Works as expected, nothing special but does the job.
+
+Review 3: Absolutely love this! Best purchase I've made all year!
+
+Review 4: The quality is okay but slightly overpriced for what you get.
+
+Review 5: Terrible experience, would not recommend to anyone.
+```
+
+#### LLM Output
+
+| Review   | Classification |
+| -------- | -------------- |
+| Review 1 | Negative       |
+| Review 2 | Neutral        |
+| Review 3 | Positive       |
+| Review 4 | Neutral        |
+| Review 5 | Negative       |
+
+---
+
+### Step 2: Few-Shot Attempt
+
+#### Prompt
+
+```text
+Classify each review as Positive, Negative, or Neutral.
+
+Example 1:
+Review: This product exceeded my expectations!
+Sentiment: Positive
+
+Example 2:
+Review: Completely broke after one week of use.
+Sentiment: Negative
+
+Example 3:
+Review: It's fine, does what it says on the box.
+Sentiment: Neutral
+
+Example 4:
+Review: Excellent quality and great value for money.
+Sentiment: Positive
+
+Example 5:
+Review: Customer support never responded to my complaint.
+Sentiment: Negative
+
+Now classify the following reviews:
+
+Review 1: The product arrived damaged and customer service was unhelpful.
+
+Review 2: Works as expected, nothing special but does the job.
+
+Review 3: Absolutely love this! Best purchase I've made all year!
+
+Review 4: The quality is okay but slightly overpriced for what you get.
+
+Review 5: Terrible experience, would not recommend to anyone.
+```
+
+#### LLM Output
+
+| Review   | Classification |
+| -------- | -------------- |
+| Review 1 | Negative       |
+| Review 2 | Neutral        |
+| Review 3 | Positive       |
+| Review 4 | Neutral        |
+| Review 5 | Negative       |
+
+---
+
+### Step 3: Comparison Table
+
+| Review # | Zero-Shot Result | Few-Shot Result | Correct Label | Improved? |
+| -------- | ---------------- | --------------- | ------------- | --------- |
+| 1        | Negative         | Negative        | Negative      | No        |
+| 2        | Neutral          | Neutral         | Neutral       | No        |
+| 3        | Positive         | Positive        | Positive      | No        |
+| 4        | Neutral          | Neutral         | Neutral       | No        |
+| 5        | Negative         | Negative        | Negative      | No        |
+
+---
+
+### Analysis
+
+In this experiment, both the zero-shot and few-shot approaches produced the same classifications because the review sentiments were clear and easy to identify. The model was able to correctly classify all reviews even without examples.
+
+However, few-shot prompting becomes more valuable when dealing with ambiguous reviews, specialized domains, or strict formatting requirements. By providing examples, users can guide the model toward more consistent and reliable outputs.
+
+Few-shot prompting is most useful when the task requires a specific style, format, or decision-making pattern that may not be obvious from the prompt alone.
+
+
+
